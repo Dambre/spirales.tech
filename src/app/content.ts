@@ -9,11 +9,29 @@ export type Copy = {
   path: string;
   locale: string;
   meta: { title: string; description: string; share: string };
-  nav: { how: string; menu: string; switchLabel: string; switchLang: Lang };
+  nav: { how: string; details: string; menu: string; switchLabel: string; switchLang: Lang };
   hero: { tag: string; h1: [string, string]; sub: string; copy: string; copied: string };
   intro: { tag: string; h: string; p: string };
   domains: Domain[];
   how: { title: string; p1: string; p2: string };
+  details: {
+    title: string;
+    p: string;
+    rows: { label: string; value: string }[];
+    copyRow: string;
+    copyAll: string;
+    copied: string;
+  };
+};
+
+export const company = {
+  name: "Socialinės savidestrukcijos spiralės multiplikavimo biuras, MB",
+  code: "308091649",
+  address: "A. Juozapavičiaus g. 10-5, LT-09311 Vilnius, Lithuania",
+  iban: "LT14 7300 0102 0466 5536",
+  bank: "Swedbank, AB",
+  swift: "HABALT22",
+  email: "hello@spirales.tech",
 };
 
 export const languages: Record<Lang, Copy> = {
@@ -28,7 +46,7 @@ export const languages: Record<Lang, Copy> = {
       share:
         "We design, build and run software for companies with complex processes. Architecture, design and UX, engineering, operations and AI automation.",
     },
-    nav: { how: "How we work", menu: "Menu", switchLabel: "LT", switchLang: "lt" },
+    nav: { how: "How we work", details: "Company details", menu: "Menu", switchLabel: "LT", switchLang: "lt" },
     hero: {
       tag: "Software Solutions & Services",
       h1: ["Systems built", "to scale."],
@@ -163,6 +181,22 @@ export const languages: Record<Lang, Copy> = {
       p1: "Small, senior, hands-on. We own the outcome, design the experience, write the code, and stay accountable for it in production.",
       p2: "Fixed-scope projects, ongoing retainers, or embedded engineering inside your team.",
     },
+    details: {
+      title: "Company details",
+      p: "Everything you need to issue an invoice or sign a contract with us.",
+      rows: [
+        { label: "Legal name", value: company.name },
+        { label: "Company code", value: company.code },
+        { label: "VAT code", value: "Not a VAT payer" },
+        { label: "Registered address", value: company.address },
+        { label: "Bank account (IBAN)", value: company.iban },
+        { label: "Bank", value: `${company.bank} (SWIFT ${company.swift})` },
+        { label: "Email", value: company.email },
+      ],
+      copyRow: "Copy",
+      copyAll: "Copy all details",
+      copied: "Copied",
+    },
   },
 
   lt: {
@@ -176,7 +210,7 @@ export const languages: Record<Lang, Copy> = {
       share:
         "Projektuojame, kuriame ir prižiūrime programinę įrangą įmonėms su sudėtingais procesais. Architektūra, dizainas ir UX, inžinerija, operacijos ir DI automatizavimas.",
     },
-    nav: { how: "Kaip dirbame", menu: "Meniu", switchLabel: "EN", switchLang: "en" },
+    nav: { how: "Kaip dirbame", details: "Rekvizitai", menu: "Meniu", switchLabel: "EN", switchLang: "en" },
     hero: {
       tag: "Programinės įrangos sprendimai ir paslaugos",
       h1: ["Sistemos,", "sukurtos augimui."],
@@ -310,6 +344,22 @@ export const languages: Record<Lang, Copy> = {
       title: "Kaip dirbame",
       p1: "Maža ir patyrusi komanda, kuri dirba pati. Atsakome už rezultatą: kuriame UX, rašome kodą ir prižiūrime jį produkcinėje aplinkoje.",
       p2: "Fiksuotos apimties projektai, nuolatinis bendradarbiavimas arba mūsų inžinieriai jūsų komandoje.",
+    },
+    details: {
+      title: "Rekvizitai",
+      p: "Viskas, ko reikia sąskaitai faktūrai išrašyti ar sutarčiai sudaryti.",
+      rows: [
+        { label: "Pavadinimas", value: company.name },
+        { label: "Įmonės kodas", value: company.code },
+        { label: "PVM mokėtojo kodas", value: "Ne PVM mokėtojas" },
+        { label: "Buveinės adresas", value: "A. Juozapavičiaus g. 10-5, LT-09311 Vilnius" },
+        { label: "Banko sąskaita (IBAN)", value: company.iban },
+        { label: "Bankas", value: `${company.bank} (SWIFT ${company.swift})` },
+        { label: "El. paštas", value: company.email },
+      ],
+      copyRow: "Kopijuoti",
+      copyAll: "Kopijuoti visus rekvizitus",
+      copied: "Nukopijuota",
     },
   },
 };
