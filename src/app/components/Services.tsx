@@ -183,6 +183,16 @@ function Backdrop() {
   );
 }
 
+function CopyIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect className="copy-mark" x="9" y="9" width="12" height="12" rx="2.5" />
+      <path className="copy-mark" d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+      <path className="done-mark" d="M4 12.6 9.2 18 20 6.6" />
+    </svg>
+  );
+}
+
 const motifs: Record<string, () => ReactNode> = {
   architecture: MotifArchitecture,
   design: MotifDesign,
@@ -247,13 +257,43 @@ export function Services({ copy }: { copy: Copy }) {
               hello@spirales.tech
             </a>
             <button type="button" className="mail-copy" data-copy="hello@spirales.tech" data-copied={copy.hero.copied} aria-label={copy.hero.copy}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <rect className="copy-mark" x="9" y="9" width="12" height="12" rx="2.5" />
-                <path className="copy-mark" d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                <path className="done-mark" d="M4 12.6 9.2 18 20 6.6" />
-              </svg>
+              <CopyIcon />
             </button>
           </span>
+        </div>
+      </section>
+
+      <section className="svc-sec svc-details" id="details" style={{ "--rail": "#9CA3AF", "--accent": "#6B7280" } as CSSProperties}>
+        <div className="svc-rail" aria-hidden="true"><div /></div>
+        <div className="svc-body">
+          <header className="svc-head">
+            <span className="svc-rule" />
+            <h2 className="svc-title">{copy.details.title}</h2>
+          </header>
+          <p className="svc-intro-p det-p">{copy.details.p}</p>
+          <dl className="det-list">
+            {copy.details.rows.map(row => (
+              <div key={row.label} className="det-row">
+                <dt>{row.label}</dt>
+                <dd>
+                  <span>{row.value}</span>
+                  <button type="button" className="det-copy" data-copy={row.value} data-copied={copy.details.copied} aria-label={`${copy.details.copyRow}: ${row.label}`}>
+                    <CopyIcon />
+                  </button>
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <button
+            type="button"
+            className="det-all"
+            data-copy={copy.details.rows.map(r => `${r.label}: ${r.value}`).join("\n")}
+            data-copied={copy.details.copied}
+            aria-label={copy.details.copyAll}
+          >
+            <CopyIcon />
+            <span>{copy.details.copyAll}</span>
+          </button>
         </div>
       </section>
     </div>

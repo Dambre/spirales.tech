@@ -328,6 +328,26 @@ const css = `
   .svc-how-p { font-family: 'DM Sans', sans-serif; font-size: 17px; font-weight: 300; line-height: 1.7; color: #4B5563; }
   .svc-mail { margin-top: clamp(32px, 4vw, 56px); }
 
+  .det-p { margin-top: clamp(16px, 2vw, 24px); }
+  .det-list { margin-top: clamp(24px, 3.4vw, 44px); max-width: 860px; border-top: 1px solid rgba(11,15,26,0.12); }
+  .det-row { display: grid; grid-template-columns: minmax(150px, 220px) minmax(0, 1fr); gap: 4px clamp(16px, 3vw, 40px); padding: 12px 0; border-bottom: 1px solid rgba(11,15,26,0.08); }
+  .det-row dt { font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #9CA3AF; padding-top: 3px; }
+  .det-row dd { display: flex; align-items: center; gap: 8px; font-family: 'DM Sans', sans-serif; font-size: 15.5px; font-weight: 400; line-height: 1.5; color: #0B0F1A; min-width: 0; }
+  .det-row dd span { overflow-wrap: anywhere; }
+  .det-copy, .det-all { border: 0; background: none; color: #6B7280; cursor: pointer; transition: opacity 0.18s, color 0.18s; }
+  .det-copy { flex: 0 0 auto; width: 24px; height: 24px; padding: 4px; opacity: 0; }
+  .det-copy svg, .det-all svg { display: block; width: 100%; height: 100%; }
+  .det-row:hover .det-copy, .det-copy:focus-visible, .det-copy.is-copied { opacity: 1; }
+  .det-copy:hover, .det-all:hover { color: #0B0F1A; }
+  .det-all { display: inline-flex; align-items: center; gap: 8px; margin-top: clamp(20px, 2.6vw, 32px); padding: 8px 12px 8px 10px; border: 1px solid rgba(11,15,26,0.18); border-radius: 4px; font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #0B0F1A; }
+  .det-all svg { width: 16px; height: 16px; }
+  .det-all:hover { background: #0B0F1A; color: #E5E4DF; }
+  :is(.det-copy, .det-all) .done-mark { opacity: 0; }
+  :is(.det-copy, .det-all).is-copied .copy-mark { opacity: 0; }
+  :is(.det-copy, .det-all).is-copied .done-mark { opacity: 1; }
+  @media (hover: none) { .det-copy { opacity: 1; } }
+  @media (max-width: 560px) { .det-row { grid-template-columns: 1fr; } .det-row dt { padding-top: 0; } }
+
   @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
   @keyframes expand { from { grid-template-rows: 0fr; } to { grid-template-rows: 1fr; } }
   @keyframes settle { from { scale: 1.4; translate: 0 var(--lift, 0px); } to { scale: 1; translate: 0 0; } }
@@ -477,6 +497,7 @@ export default function App({ lang = "en" }: { lang?: Lang }) {
             <a key={d.id} href={`#${d.id}`}>{d.title}</a>
           ))}
           <a href="#how">{copy.nav.how}</a>
+            <a href="#details">{copy.nav.details}</a>
         </div>
         <a href="mailto:hello@spirales.tech" className="svc-nav-mail">hello@spirales.tech</a>
         <a href={other.path} hrefLang={other.lang} lang={other.lang} data-lang={other.lang} className="svc-nav-lang">{copy.nav.switchLabel}</a>
@@ -491,6 +512,7 @@ export default function App({ lang = "en" }: { lang?: Lang }) {
               <a key={d.id} href={`#${d.id}`}>{d.title}</a>
             ))}
             <a href="#how">{copy.nav.how}</a>
+            <a href="#details">{copy.nav.details}</a>
             <a href={other.path} hrefLang={other.lang} lang={other.lang} data-lang={other.lang}>{copy.nav.switchLabel}</a>
             <a href="mailto:hello@spirales.tech" className="svc-menu-mail">hello@spirales.tech</a>
           </div>
