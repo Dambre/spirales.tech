@@ -453,6 +453,12 @@ const css = `
     .svc-intro, .svc-sec { height: 100vh; overflow: hidden; }
   }
 
+  @media (min-width: 761px) and (max-width: 1240px) {
+    .svc-nav-links { display: none; }
+    .svc-nav-mail { margin-left: auto; }
+    .svc-menu { display: block; margin-left: 0; }
+  }
+
   @media (max-width: 760px) {
     .svc-motif { display: none; }
     .hero-brand { --lift: -6vh; }
