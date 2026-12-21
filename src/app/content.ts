@@ -32,6 +32,7 @@ export const company = {
   bank: "Swedbank, AB",
   swift: "HABALT22",
   email: "hello@spirales.tech",
+  phone: "+370 654 95116",
 };
 
 export const languages: Record<Lang, Copy> = {
@@ -192,6 +193,7 @@ export const languages: Record<Lang, Copy> = {
         { label: "Bank account (IBAN)", value: company.iban },
         { label: "Bank", value: `${company.bank} (SWIFT ${company.swift})` },
         { label: "Email", value: company.email },
+        { label: "Phone", value: company.phone },
       ],
       copyRow: "Copy",
       copyAll: "Copy all details",
@@ -356,6 +358,7 @@ export const languages: Record<Lang, Copy> = {
         { label: "Banko sąskaita (IBAN)", value: company.iban },
         { label: "Bankas", value: `${company.bank} (SWIFT ${company.swift})` },
         { label: "El. paštas", value: company.email },
+        { label: "Telefonas", value: company.phone },
       ],
       copyRow: "Kopijuoti",
       copyAll: "Kopijuoti visus rekvizitus",
