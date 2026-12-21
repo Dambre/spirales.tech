@@ -187,7 +187,7 @@ export const languages: Record<Lang, Copy> = {
       rows: [
         { label: "Legal name", value: company.name },
         { label: "Company code", value: company.code },
-        { label: "VAT code", value: "Not a VAT payer" },
+        { label: "VAT code", value: "–" },
         { label: "Registered address", value: company.address },
         { label: "Bank account (IBAN)", value: company.iban },
         { label: "Bank", value: `${company.bank} (SWIFT ${company.swift})` },
@@ -351,7 +351,7 @@ export const languages: Record<Lang, Copy> = {
       rows: [
         { label: "Pavadinimas", value: company.name },
         { label: "Įmonės kodas", value: company.code },
-        { label: "PVM mokėtojo kodas", value: "Ne PVM mokėtojas" },
+        { label: "PVM mokėtojo kodas", value: "–" },
         { label: "Buveinės adresas", value: "A. Juozapavičiaus g. 10-5, LT-09311 Vilnius" },
         { label: "Banko sąskaita (IBAN)", value: company.iban },
         { label: "Bankas", value: `${company.bank} (SWIFT ${company.swift})` },
