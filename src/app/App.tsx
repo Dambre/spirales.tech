@@ -328,6 +328,7 @@ const css = `
   .svc-how-p { font-family: 'DM Sans', sans-serif; font-size: 17px; font-weight: 300; line-height: 1.7; color: #4B5563; }
   .svc-mail { margin-top: clamp(32px, 4vw, 56px); }
 
+  .svc-details .svc-body { padding: clamp(20px, 3vw, 40px); margin: calc(-1 * clamp(20px, 3vw, 40px)); border-radius: 18px; background: rgba(229,228,223,0.72); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
   .det-p { margin-top: clamp(16px, 2vw, 24px); }
   .det-list { margin-top: clamp(24px, 3.4vw, 44px); max-width: 860px; border-top: 1px solid rgba(11,15,26,0.12); }
   .det-row { display: grid; grid-template-columns: minmax(150px, 220px) minmax(0, 1fr); gap: 4px clamp(16px, 3vw, 40px); padding: 12px 0; border-bottom: 1px solid rgba(11,15,26,0.08); }
